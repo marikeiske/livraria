@@ -1,3 +1,21 @@
+# Bookstore Management Prototype
+
+Educational full-stack application combining a React interface with a Python Flask API for books, stock and customers.
+
+## Implementation
+
+`main.py` defines book and bookstore models, API routes for books and customers, and optional initial stock loading from JSON. `src/App.js` implements book and customer forms, listing, stock updates and book deletion through local HTTP requests.
+
+## Local development
+
+Install Flask and flask-cors in a Python environment, inspect the server startup configuration, and run the backend locally. Install frontend dependencies with npm and inspect package scripts to launch the React UI. The frontend expects the API on localhost port 5000.
+
+## Status
+
+Prototype using in-memory collections; durable persistence, authentication, input validation, restricted CORS and automated integration tests require verification. Use fictional customer records only.
+
+## Previous documentation
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
