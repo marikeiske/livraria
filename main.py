@@ -1,9 +1,12 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import json
 
 app = Flask(__name__)
-CORS(app)  # Habilita CORS para permitir requisições de diferentes portas (ex: React)
+CORS(app, origins=[o.strip() for o in os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()])
 
 # Classe Livro
 class Livro:
@@ -151,4 +154,4 @@ def remover_livro(isbn):
     return jsonify({'error': 'Livro não encontrado.'}), 404
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=False)
